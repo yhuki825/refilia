@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>リフィリア | ビジネスコンサルティング・ビジネスマッチング</title>
+  <meta name="description" content="リフィリアは、事業主様のニーズと可能性を引き出し、不動産・IT・美容をはじめとする最適なパートナー企業をダイレクトに結びつけるビジネスコンサルティングファームです。" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Shippori Mincho', 'serif'],
+            sans: ['Noto Sans JP', 'sans-serif'],
+          },
+          colors: {
+            navy:   { DEFAULT: '#0B1929', 800: '#0f2238', 700: '#132d4a', 600: '#1a3d62' },
+            gold:   { DEFAULT: '#C9A84C', light: '#E8C96A', dark: '#A8882E' },
+            cream:  '#F8F5EF',
+            slate:  '#4A5568',
+          },
+          backgroundImage: {
+            'noise': "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E\")",
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ===== BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body { font-family: 'Noto Sans JP', sans-serif; color: #1a2535; background: #fff; overflow-x: hidden; }
+
+    /* ===== TYPOGRAPHY ===== */
+    .font-display { font-family: 'Shippori Mincho', serif; }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.23,1,0.32,1), transform 0.85s cubic-bezier(0.23,1,0.32,1);
+    }
+    .reveal.from-left  { transform: translateX(-32px); }
+    .reveal.from-right { transform: translateX(32px); }
+    .reveal.active {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== HEADER ===== */
+    #site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+    }
+    #site-header.scrolled {
+      background: rgba(11, 25, 41, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.06), 0 4px 24px rgba(0,0,0,0.25);
+    }
+
+    /* ===== NAV LINK UNDERLINE ===== */
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: #C9A84C;
+      transition: width 0.3s cubic-bezier(0.23,1,0.32,1);
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ===== HERO ===== */
+    .hero-bg {
+      background: linear-gradient(135deg, #0B1929 0%, #132d4a 55%, #0f2238 100%);
+    }
+    .hero-lines {
+      background-image:
+        repeating-linear-gradient(
+          -55deg,
+          transparent,
+          transparent 60px,
+          rgba(201,168,76,0.04) 60px,
+          rgba(201,168,76,0.04) 61px
+        );
+    }
+    .hero-glow {
+      background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,168,76,0.12), transparent);
+    }
+
+    /* ===== SECTION DIVIDER ===== */
+    .clip-diagonal {
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+      margin-bottom: -4rem;
+      padding-bottom: 8rem;
+    }
+    .clip-diagonal-rev {
+      clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 100%);
+      margin-top: -4rem;
+      padding-top: 8rem;
+    }
+
+    /* ===== GOLD LABEL ===== */
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #C9A84C;
+    }
+    .section-label::before {
+      content: '';
+      display: inline-block; width: 24px; height: 1px;
+      background: #C9A84C;
+    }
+
+    /* ===== SERVICE CARDS ===== */
+    .service-card {
+      background: #F8F5EF;
+      border: 1px solid rgba(201,168,76,0.0);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.23,1,0.32,1);
+    }
+    .service-card:hover {
+      border-color: rgba(201,168,76,0.35);
+      box-shadow: 0 20px 60px rgba(11,25,41,0.08);
+      transform: translateY(-4px);
+    }
+    .service-card .card-num {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 3.5rem; font-weight: 800; line-height: 1;
+      color: rgba(201,168,76,0.15);
+      transition: color 0.35s ease;
+    }
+    .service-card:hover .card-num { color: rgba(201,168,76,0.35); }
+    .service-card .card-arrow {
+      transition: transform 0.3s cubic-bezier(0.23,1,0.32,1);
+    }
+    .service-card:hover .card-arrow { transform: translateX(6px); }
+
+    /* ===== STEP TIMELINE ===== */
+    .step-line {
+      position: absolute; left: 19px; top: 40px; bottom: -24px;
+      width: 1px; background: linear-gradient(to bottom, rgba(201,168,76,0.5), transparent);
+    }
+
+    /* ===== CONTACT CARD ===== */
+    .contact-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .contact-card:hover {
+      background: rgba(201,168,76,0.08);
+      border-color: rgba(201,168,76,0.3);
+    }
+
+    /* ===== BUTTON ===== */
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.875rem 2rem;
+      background: #C9A84C; color: #0B1929;
+      font-weight: 700; font-size: 0.875rem; letter-spacing: 0.1em;
+      border-radius: 4px;
+      transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+    }
+    .btn-gold:hover {
+      background: #E8C96A;
+      box-shadow: 0 8px 28px rgba(201,168,76,0.3);
+    }
+    .btn-gold:active { transform: scale(0.97); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.875rem 2rem;
+      border: 1px solid rgba(255,255,255,0.3); color: #fff;
+      font-weight: 700; font-size: 0.875rem; letter-spacing: 0.1em;
+      border-radius: 4px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.5);
+    }
+    .btn-outline:active { transform: scale(0.97); }
+
+    /* ===== SCROLL INDICATOR ===== */
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.6; }
+      50% { transform: translateY(8px); opacity: 1; }
+    }
+    .scroll-indicator { animation: scrollBounce 2s ease-in-out infinite; }
+
+    /* ===== STAT NUMBERS ===== */
+    .stat-value {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 2rem; font-weight: 800;
+      color: #0B1929;
+    }
+
+    /* ===== BLOCKQUOTE ===== */
+    .message-quote {
+      border-left: 3px solid #C9A84C;
+      padding-left: 1.5rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer a:hover { color: #C9A84C; }
+
+    /* ===== MOBILE MENU ===== */
+    #mobile-menu {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.23,1,0.32,1);
+    }
+    #mobile-menu.open { max-height: 400px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal.from-left, .reveal.from-right {
+        opacity: 1; transform: none; transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ========================================================
+     HEADER
+======================================================== -->
+<header id="site-header">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <span class="font-display text-2xl font-bold tracking-[0.15em] text-white">Refilia</span>
+      <span class="hidden sm:block text-[10px] text-gold font-medium tracking-[0.2em] border-l border-gold/30 pl-3 pt-0.5">リフィリア</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#concept" class="nav-link text-sm text-gray-300 hover:text-white tracking-wider transition-colors duration-200">コンセプト</a>
+      <a href="#services" class="nav-link text-sm text-gray-300 hover:text-white tracking-wider transition-colors duration-200">事業内容</a>
+      <a href="#about"   class="nav-link text-sm text-gray-300 hover:text-white tracking-wider transition-colors duration-200">代表・概要</a>
+      <a href="#contact" class="btn-gold text-sm py-2.5 px-5">お問い合わせ</a>
+    </nav>
+
+    <!-- Mobile Toggle -->
+    <button id="menu-btn" class="md:hidden text-white p-1" aria-label="メニューを開く" aria-expanded="false">
+      <svg id="icon-menu"  class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="3" y1="6"  x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden bg-navy border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4">
+      <a href="#concept" class="text-gray-300 hover:text-gold font-medium py-2 border-b border-white/5 transition-colors">コンセプト</a>
+      <a href="#services" class="text-gray-300 hover:text-gold font-medium py-2 border-b border-white/5 transition-colors">事業内容</a>
+      <a href="#about"   class="text-gray-300 hover:text-gold font-medium py-2 border-b border-white/5 transition-colors">代表・概要</a>
+      <a href="#contact" class="btn-gold mt-2 w-full">お問い合わせ</a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ========================================================
+     HERO
+======================================================== -->
+<section class="relative min-h-screen flex items-center hero-bg overflow-hidden pt-20">
+
+  <!-- Background layers -->
+  <div class="absolute inset-0 hero-lines pointer-events-none"></div>
+  <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+  <div class="absolute inset-0 opacity-30 pointer-events-none">
+    <img
+      src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=2000"
+      alt=""
+      class="w-full h-full object-cover"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-transparent"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-24 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+    <!-- Text -->
+    <div class="lg:col-span-7 space-y-8">
+      <div class="reveal">
+        <span class="section-label text-gold/80">Business Consulting &amp; Matching</span>
+      </div>
+
+      <h1 class="font-display text-[2rem] sm:text-[2.6rem] lg:text-[3.2rem] font-bold text-white leading-[1.3] tracking-tight reveal reveal-delay-1">
+        可能性を繋ぎ、<br>
+        <em class="not-italic text-gold">ビジネスを次のステージへ。</em>
+      </h1>
+
+      <p class="text-base sm:text-lg text-gray-300 max-w-xl leading-relaxed font-light reveal reveal-delay-2">
+        リフィリアは、事業主様のニーズと眠れる可能性を引き出し、不動産・IT・美容をはじめとする最適なパートナー企業をダイレクトに結びつけるビジネスコンサルティングファームです。
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 reveal reveal-delay-3">
+        <a href="#services" class="btn-gold">サービス内容を見る</a>
+        <a href="#contact"  class="btn-outline">お問い合わせはこちら</a>
+      </div>
+    </div>
+
+    <!-- Feature panel -->
+    <div class="lg:col-span-5 hidden lg:block reveal reveal-delay-2 from-right">
+      <div class="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 space-y-6">
+        <h3 class="font-display text-gold font-bold text-base tracking-wider border-b border-gold/20 pb-4">リフィリアの強み</h3>
+        <div class="space-y-5">
+          <div class="flex items-start gap-4">
+            <div class="w-9 h-9 rounded-lg bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+            </div>
+            <div>
+              <p class="font-semibold text-white text-sm">異業種マッチング</p>
+              <p class="text-gray-400 text-xs mt-1 leading-relaxed">IT・不動産・美容など、業界の枠を超えた最適な提携先をご提案。</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-9 h-9 rounded-lg bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 000 20"/><path d="M2 12h20"/></svg>
+            </div>
+            <div>
+              <p class="font-semibold text-white text-sm">ニーズに応じた最適化</p>
+              <p class="text-gray-400 text-xs mt-1 leading-relaxed">テンプレートではない、事業主様個人の状況に寄り添うコンサルティング。</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-9 h-9 rounded-lg bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <p class="font-semibold text-white text-sm">新潟発・全国ネットワーク</p>
+              <p class="text-gray-400 text-xs mt-1 leading-relaxed">地元密着の信頼を強みに、他県・他分野のイノベーション企業へアクセス。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 scroll-indicator">
+    <span class="text-[10px] text-gray-400 tracking-[0.2em] uppercase">Scroll</span>
+    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+
+<!-- ========================================================
+     CONCEPT
+======================================================== -->
+<section id="concept" class="py-28 bg-cream relative overflow-hidden">
+  <!-- Decorative circle -->
+  <div class="absolute -right-32 -top-32 w-96 h-96 rounded-full bg-gold/5 pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+      <!-- Image -->
+      <div class="reveal from-left order-2 lg:order-1 relative">
+        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-2xl">
+          <img
+            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=1200"
+            alt="対話とマッチング"
+            class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-navy/15"></div>
+        </div>
+        <!-- Floating accent -->
+        <div class="absolute -bottom-6 -right-6 w-28 h-28 rounded-xl bg-gold/10 border border-gold/20 hidden lg:block"></div>
+      </div>
+
+      <!-- Text -->
+      <div class="reveal order-1 lg:order-2 space-y-7">
+        <span class="section-label">Concept</span>
+
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-navy leading-[1.3] tracking-tight">
+          「繋がる」ことで、<br>新たな付加価値を創造する。
+        </h2>
+
+        <p class="text-gray-600 leading-relaxed text-sm sm:text-base">
+          現代のビジネスシーンにおいて、単一のノウハウだけで勝ち残ることは容易ではありません。変化の激しい市場を生き抜くためには、優れた技術・情報、そして「人や企業との強固な結びつき」が必要です。
+        </p>
+        <p class="text-gray-600 leading-relaxed text-sm sm:text-base">
+          リフィリアは、事業主様が抱える課題や未来のビジョンを深くヒアリングし、広範なネットワーク（不動産・IT・美容など）から最適なプレイヤーをご紹介します。単なるマッチングにとどまらず、相互の強みを活かした新しいビジネスモデルを共に構築します。
+        </p>
+
+        <!-- Stats -->
+        <div class="pt-6 grid grid-cols-3 gap-4 border-t border-gray-200">
+          <div class="text-center">
+            <p class="stat-value">Multi</p>
+            <p class="text-xs text-gray-400 mt-1 tracking-wide">対応業種の幅広さ</p>
+          </div>
+          <div class="text-center border-x border-gray-200">
+            <p class="stat-value">Direct</p>
+            <p class="text-xs text-gray-400 mt-1 tracking-wide">迅速なアプローチ</p>
+          </div>
+          <div class="text-center">
+            <p class="stat-value">Value</p>
+            <p class="text-xs text-gray-400 mt-1 tracking-wide">高精度な最適化</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ========================================================
+     SERVICES
+======================================================== -->
+<section id="services" class="py-28 bg-white relative overflow-hidden">
+  <div class="absolute left-0 top-0 w-1/2 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+    <!-- Section header -->
+    <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+      <span class="section-label justify-center">Our Services</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy mt-4 tracking-tight">事業推進を加速する4つの柱</h2>
+      <div class="w-10 h-0.5 bg-gold mx-auto mt-5"></div>
+      <p class="text-gray-500 mt-5 leading-relaxed text-sm sm:text-base">
+        事業主様の課題を多角的なソリューションで解決。不動産・IT・美容分野の深い知見と強力なネットワークを活かし、事業展開を強力に支援します。
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+      <!-- 01 -->
+      <div class="service-card rounded-2xl p-8 lg:p-10 flex flex-col justify-between reveal reveal-delay-1">
+        <div>
+          <div class="flex items-start justify-between mb-8">
+            <span class="card-num">01</span>
+            <div class="w-12 h-12 rounded-xl bg-navy flex items-center justify-center">
+              <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+          </div>
+          <h3 class="font-display text-xl font-bold text-navy mb-3">ビジネスマッチング</h3>
+          <p class="text-gray-600 leading-relaxed text-sm">
+            事業成長に直結する協業パートナー、販売代理店、仕入れ先などを開拓・紹介。お互いの強みが最大化されるシナジーを見据えた、質の高い仲介を提供します。
+          </p>
+        </div>
+        <div class="mt-8 pt-5 border-t border-gray-200/60 flex items-center gap-1.5 text-xs font-bold text-gold tracking-widest card-arrow">
+          MORE INFO
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="service-card rounded-2xl p-8 lg:p-10 flex flex-col justify-between reveal reveal-delay-2">
+        <div>
+          <div class="flex items-start justify-between mb-8">
+            <span class="card-num">02</span>
+            <div class="w-12 h-12 rounded-xl bg-navy flex items-center justify-center">
+              <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+          </div>
+          <h3 class="font-display text-xl font-bold text-navy mb-3">不動産コンサルティング</h3>
+          <p class="text-gray-600 leading-relaxed text-sm">
+            店舗展開、オフィス移転、遊休地活用から投資物件の選定にいたるまでサポート。独自ネットワークから引き出した価値ある不動産情報・企業パートナーをご紹介します。
+          </p>
+        </div>
+        <div class="mt-8 pt-5 border-t border-gray-200/60 flex items-center gap-1.5 text-xs font-bold text-gold tracking-widest card-arrow">
+          MORE INFO
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="service-card rounded-2xl p-8 lg:p-10 flex flex-col justify-between reveal reveal-delay-1">
+        <div>
+          <div class="flex items-start justify-between mb-8">
+            <span class="card-num">03</span>
+            <div class="w-12 h-12 rounded-xl bg-navy flex items-center justify-center">
+              <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+          </div>
+          <h3 class="font-display text-xl font-bold text-navy mb-3">ITソリューション</h3>
+          <p class="text-gray-600 leading-relaxed text-sm">
+            DX推進、業務効率化、Webサイトやシステムの開発案件において、信頼できる技術力を持った開発会社やエンジニアをマッチング。中立の立場で導入までを見守ります。
+          </p>
+        </div>
+        <div class="mt-8 pt-5 border-t border-gray-200/60 flex items-center gap-1.5 text-xs font-bold text-gold tracking-widest card-arrow">
+          MORE INFO
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="service-card rounded-2xl p-8 lg:p-10 flex flex-col justify-between reveal reveal-delay-2">
+        <div>
+          <div class="flex items-start justify-between mb-8">
+            <span class="card-num">04</span>
+            <div class="w-12 h-12 rounded-xl bg-navy flex items-center justify-center">
+              <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+          </div>
+          <h3 class="font-display text-xl font-bold text-navy mb-3">美容ビジネス支援</h3>
+          <p class="text-gray-600 leading-relaxed text-sm">
+            サロン運営、自社製品（化粧品等）の販路拡大、OEM先探し、サロン開業を志す方に向けてのコンサルティング。美容業界の最先端プレーヤーをスムーズにご紹介します。
+          </p>
+        </div>
+        <div class="mt-8 pt-5 border-t border-gray-200/60 flex items-center gap-1.5 text-xs font-bold text-gold tracking-widest card-arrow">
+          MORE INFO
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ========================================================
+     APPROACH (dark section)
+======================================================== -->
+<section class="py-28 bg-navy text-white relative overflow-hidden">
+  <!-- Background decoration -->
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(201,168,76,0.1),transparent_60%)] pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+
+      <!-- Left text -->
+      <div class="lg:col-span-5 space-y-6 reveal from-left">
+        <span class="section-label">Our Approach</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold leading-[1.3] tracking-tight">
+          リフィリアは、<br>ただの紹介で終わらせない。
+        </h2>
+        <p class="text-gray-300 leading-relaxed text-sm sm:text-base">
+          マッチングした企業双方が対等かつ持続的に利益を生み出せる関係を第一に考えます。そのために最初の面談で課題の本質と目指すべきゴールを明確にします。
+        </p>
+        <div class="pt-2">
+          <div class="flex items-start gap-4 p-5 rounded-xl bg-white/5 border border-white/10">
+            <svg class="w-7 h-7 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div>
+              <p class="font-bold text-white text-sm">新潟発、全国ネットワーク</p>
+              <p class="text-gray-400 text-xs mt-1 leading-relaxed">地元密着の信頼を強みにしながら、他県・他分野のイノベーション企業へアクセス。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right steps -->
+      <div class="lg:col-span-7 space-y-0 reveal from-right">
+
+        <!-- Step 1 -->
+        <div class="flex gap-6 items-start relative pb-10">
+          <div class="flex-shrink-0 relative">
+            <div class="w-10 h-10 rounded-full bg-gold text-navy flex items-center justify-center font-display font-bold text-base z-10 relative">1</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="pt-1.5">
+            <h3 class="font-display text-lg font-bold text-white mb-2">ヒアリング（ニーズの明確化）</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              代表の三村が事業主様と直接対話し、現在の課題や将来目指したい方向性、リソース、予算などを総合的に洗い出します。
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flex gap-6 items-start relative pb-10">
+          <div class="flex-shrink-0 relative">
+            <div class="w-10 h-10 rounded-full bg-gold text-navy flex items-center justify-center font-display font-bold text-base z-10 relative">2</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="pt-1.5">
+            <h3 class="font-display text-lg font-bold text-white mb-2">候補パートナーのスクリーニング</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              リフィリアの独自データベースとネットワークから、相乗効果を生み出せるキープレイヤー（企業・プロフェッショナル）を厳選します。
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flex gap-6 items-start relative">
+          <div class="flex-shrink-0">
+            <div class="w-10 h-10 rounded-full bg-gold text-navy flex items-center justify-center font-display font-bold text-base">3</div>
+          </div>
+          <div class="pt-1.5">
+            <h3 class="font-display text-lg font-bold text-white mb-2">トップ面談とアライアンス支援</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              双方の意思決定者を引き合わせ、具体的な提携内容、契約交渉、協業スタートに向けた円滑なフォローアップを行います。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========================================================
+     ABOUT / MESSAGE
+======================================================== -->
+<section id="about" class="py-28 bg-white relative overflow-hidden">
+  <div class="absolute right-0 top-0 w-1/3 h-full bg-cream/50 pointer-events-none hidden lg:block" style="clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%)"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+
+      <!-- Message -->
+      <div class="lg:col-span-7 space-y-8 reveal from-left">
+        <span class="section-label">Message</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy leading-[1.3] tracking-tight">
+          事業主の挑戦を後押しし、<br>新たな可能性を拓く。
+        </h2>
+
+        <blockquote class="message-quote space-y-5">
+          <p class="font-display text-lg text-navy italic font-medium leading-relaxed">
+            「本当にこの事業領域だけで良いのだろうか」「もっと強力なパートナーと出会えれば、このアイデアは花開くはずだ」
+          </p>
+          <p class="text-gray-600 leading-relaxed text-sm sm:text-base">
+            そんな事業主様の「可能性の芽」を大切に育てることこそ、リフィリアの使命です。私自身、新潟の地を拠点に多くのビジネスに関わる中で、分野を超えた繋がりがもたらす破壊的なイノベーションを何度も目にしてきました。
+          </p>
+          <p class="text-gray-600 leading-relaxed text-sm sm:text-base">
+            不動産、IT、美容など、多様な事業主様同士がそれぞれの強みを持ち寄り、手を結ぶことで、単体では到底到達できなかった高みに到達できます。皆様のビジネスの最良の加速器として、全力でサポートいたします。
+          </p>
+        </blockquote>
+
+        <div class="pt-2">
+          <p class="text-xs text-gray-400 font-semibold tracking-[0.2em] uppercase">リフィリア 代表</p>
+          <p class="font-display text-2xl font-bold text-navy mt-1">三村 隆</p>
+          <p class="text-xs text-gold font-medium mt-1 tracking-wider">Takashi Mimura</p>
+        </div>
+      </div>
+
+      <!-- Company overview -->
+      <div class="lg:col-span-5 reveal from-right">
+        <div class="bg-cream rounded-2xl p-8 lg:p-10 border border-gray-100 shadow-xl shadow-navy/5">
+          <h3 class="font-display text-lg font-bold text-navy border-b border-gray-200 pb-4 mb-6 flex items-center gap-2">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            事業概要
+          </h3>
+          <dl class="space-y-4 text-sm">
+            <div class="grid grid-cols-3 border-b border-gray-200/60 pb-4">
+              <dt class="text-gray-400 font-medium">屋号</dt>
+              <dd class="text-navy font-bold col-span-2">リフィリア</dd>
+            </div>
+            <div class="grid grid-cols-3 border-b border-gray-200/60 pb-4">
+              <dt class="text-gray-400 font-medium">代表者</dt>
+              <dd class="text-navy font-bold col-span-2">三村 隆</dd>
+            </div>
+            <div class="grid grid-cols-3 border-b border-gray-200/60 pb-4">
+              <dt class="text-gray-400 font-medium">主な事業</dt>
+              <dd class="text-gray-600 col-span-2 space-y-1 text-xs leading-relaxed">
+                <p>・ビジネスコンサルティング</p>
+                <p>・異業種ビジネスマッチング</p>
+                <p>・不動産コンサルティング</p>
+                <p>・ITソリューション</p>
+                <p>・美容事業支援</p>
+              </dd>
+            </div>
+            <div class="grid grid-cols-3 pb-2">
+              <dt class="text-gray-400 font-medium">所在地</dt>
+              <dd class="text-gray-600 col-span-2 text-xs leading-relaxed">
+                〒950-0982<br>新潟県新潟市中央区
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ========================================================
+     CONTACT
+======================================================== -->
+<section id="contact" class="py-28 bg-cream relative overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,168,76,0.06),transparent_70%)] pointer-events-none"></div>
+
+  <div class="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
+    <div class="reveal">
+      <div class="bg-navy text-white rounded-3xl px-8 sm:px-12 py-14 sm:py-16 shadow-2xl relative overflow-hidden">
+        <!-- Background glow -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(201,168,76,0.12),transparent_60%)] pointer-events-none"></div>
+        <!-- Top accent line -->
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"></div>
+
+        <div class="relative z-10 text-center space-y-6">
+          <span class="section-label justify-center text-gold/80">Contact Us</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">ビジネスのご相談はお気軽に</h2>
+          <p class="text-gray-300 max-w-xl mx-auto leading-relaxed text-sm sm:text-base">
+            事業提携、マッチング、各種コンサルティングの相談等、<br>まずは面談にてあなたのビジネスプランや現在のお悩みをお聞かせください。
+          </p>
+        </div>
+
+        
+        <!-- Contact cards 
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto mt-10">
+          
+           Email 
+          <div class="contact-card rounded-2xl p-6 flex flex-col items-center gap-3 text-center">
+            <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <p class="text-xs text-gray-400">メールでのお問い合わせ</p>
+            <a href="mailto:info@refilia-example.com" class="text-base font-bold text-white hover:text-gold transition-colors duration-200 break-all">
+              info@refilia-example.com
+            </a>
+            <span class="text-[10px] text-gray-500">通常1〜2営業日以内にご返信いたします</span>
+          </div>
+
+           Phone 
+          <div class="contact-card rounded-2xl p-6 flex flex-col items-center gap-3 text-center">
+            <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.08 1.18 2 2 0 012.07 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <p class="text-xs text-gray-400">お電話でのお問い合わせ</p>
+            <a href="tel:0250000000" class="font-display text-2xl font-bold text-gold tracking-widest hover:text-gold-light transition-colors duration-200">
+              025-000-0000
+            </a>
+            <span class="text-[10px] text-gray-500">受付時間：平日 9:00〜18:00</span>
+          </div>
+        </div>
+        -->
+
+        <p class="relative z-10 text-center text-xs text-gray-500 max-w-lg mx-auto mt-8 leading-relaxed">
+          ※新潟県内をはじめ、他都道府県からのオンライン面談・出張面談も調整可能です。<br>どうぞご遠慮なくご相談ください。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========================================================
+     FOOTER
+======================================================== -->
+<footer class="bg-navy text-white py-12 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-8">
+
+      <!-- Brand -->
+      <div class="flex flex-col items-center md:items-start gap-2">
+        <div class="flex items-center gap-3">
+          <span class="font-display text-xl font-bold tracking-[0.15em]">Refilia</span>
+          <span class="text-xs text-gold font-medium tracking-wider">リフィリア</span>
+        </div>
+        <p class="text-xs text-gray-500">〒950-0982 新潟県新潟市中央区</p>
+        <p class="text-xs text-gray-500">ビジネスコンサルティング・ビジネスマッチング</p>
+      </div>
+
+      <!-- Links -->
+      <nav class="flex flex-wrap justify-center gap-x-8 gap-y-2 text-xs text-gray-400">
+        <a href="#concept"  class="hover:text-gold transition-colors duration-200">コンセプト</a>
+        <a href="#services" class="hover:text-gold transition-colors duration-200">事業内容</a>
+        <a href="#about"    class="hover:text-gold transition-colors duration-200">代表・概要</a>
+        <a href="#contact"  class="hover:text-gold transition-colors duration-200">お問い合わせ</a>
+      </nav>
+
+      <!-- Copyright -->
+      <p class="text-xs text-gray-600">&copy; 2026 Refilia. All Rights Reserved.</p>
+    </div>
+
+    <!-- Bottom line -->
+    <div class="mt-8 pt-6 border-t border-white/5 text-center">
+      <p class="text-[10px] text-gray-600 tracking-wider">Connecting Possibilities. Creating Value.</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ========================================================
+     SCRIPTS
+======================================================== -->
+<script>
+  // ---- Header scroll effect ----
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ---- Mobile menu ----
+  const menuBtn  = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconMenu  = document.getElementById('icon-menu');
+  const iconClose = document.getElementById('icon-close');
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', isOpen);
+    iconMenu.classList.toggle('hidden', isOpen);
+    iconClose.classList.toggle('hidden', !isOpen);
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      iconMenu.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    });
+  });
+
+  // ---- Scroll reveal ----
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
